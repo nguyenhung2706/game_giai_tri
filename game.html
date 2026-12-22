@@ -328,7 +328,102 @@
 		<script defer="" src="islands/village.js"></script>
 		<script defer="" src="islands/shrine.js"></script>
 		<script defer="" src="core/loop.js"></script>
-		
+		<script>
+			(function () {
+			"use strict";
+
+			function closeSettingsMenu() {
+			const menu = document.getElementById("settingsToggle");
+
+			if (menu) {
+			menu.checked = false;
+			}
+			}
+
+			function stopScreenInput() {
+			if (typeof clearInput === "function") {
+			clearInput();
+			}
+			}
+
+			function screenNotice() {
+			const vietnamese =
+			document.documentElement.lang === "vi";
+
+			alert(
+			vietnamese
+			? "Trình duyệt không hỗ trợ chức năng này. Hãy thử Chrome hoặc Safari."
+			: "This browser does not support this feature. Try Chrome or Safari."
+			);
+			}
+
+			function changeScreenMode(mode) {
+
+			stopScreenInput();
+			closeSettingsMenu();
+
+			if (
+			window.parent !== window &&
+			typeof window.parent.setDriftwoodView === "function"
+			) {
+
+			window.parent.setDriftwoodView(mode);
+
+			} else {
+
+			screenNotice();
+			}
+			}
+
+			document
+			.getElementById("screenLandscape")
+			.addEventListener("click", function () {
+
+			changeScreenMode("landscape");
+			});
+
+			document
+			.getElementById("screenPortrait")
+			.addEventListener("click", function () {
+
+			changeScreenMode("portrait");
+			});
+
+			document
+			.getElementById("screenAuto")
+			.addEventListener("click", function () {
+
+			changeScreenMode("auto");
+			});
+
+			document
+			.getElementById("screenFullscreen")
+			.addEventListener("click", async function () {
+
+			stopScreenInput();
+			closeSettingsMenu();
+
+			if (
+			window.parent !== window &&
+			typeof window.parent.toggleDriftwoodFullscreen
+			=== "function"
+			) {
+
+			const success =
+			await window.parent.toggleDriftwoodFullscreen();
+
+			if (!success) {
+			screenNotice();
+			}
+
+			} else {
+
+			screenNotice();
+			}
+			});
+
+			})();
+		</script>
 
 	</body>
 </html>
