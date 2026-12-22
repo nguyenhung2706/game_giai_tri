@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+				<meta name="theme-color" content="#0c5960">
+					<title>Driftwood Compass V1.0 • Adventure – Complete — La Bàn Quên Lãng</title>
+					<link rel="stylesheet" href="styles/main.css">
+</head>
+	<body>
+		<div id="loading">Setting sail…</div>
+		<div id="hud" aria-label="Game controls">
+			<div id="topHud">
+				<div class="brand">
+					<div class="brand-icon">✦</div>
+					<div>
+						<h1 id="brandTitle">Driftwood Compass</h1>
+						<small id="brandSubtitle">La Bàn Quên Lãng</small>
+					</div>
+				</div>
+				<div id="navHud">
+					<div id="compass" class="glass" aria-label="Navigation compass">
+						<div class="compass-top">
+							<span id="compassTitle">✧ Ancient compass</span>
+							<span id="bearing">NE</span>
+						</div>
+						<div id="scale">
+							<div id="directions">
+								<span>W</span>
+								<span>NW</span>
+								<span>N</span>
+								<span>NE</span>
+								<span>E</span>
+							</div>
+							<div id="needle">
+								<svg viewBox="0 0 20 22">
+									<path d="M10 1 19 12 10 19 1 12Z" fill="#ffce72" stroke="#fff2cd"/>
+									<circle cx="10" cy="12" r="2" fill="#244a4d"/>
+								</svg>
+							</div>
+						</div>
+						<div id="targetLine">
+							<span id="targetName">Driftwood Cay</span>
+							<span id="distance">-- m</span>
+						</div>
+					</div>
+					<div id="objective">Follow the compass · Collect wood & stone</div>
+				</div>
+				<div id="help" class="glass">
+					<div id="helpMove">WASD / Arrows · Move · Shift · Boost</div>
+					<div id="helpAction">E / Space · Action · F · Board / disembark</div>
+					<div id="helpTool">1–5 · Tools / crafting</div>
+					<div id="helpOrbit">Drag view · Wheel zoom · R reset</div>
+				</div>
+				<div id="metaHud">
+					<div id="statusPanel" class="glass">
+						<div class="status-row">
+							<span id="modeTag">SAILING</span>
+							<span id="fishCount">🐟 0</span>
+						</div>
+						<div id="dayPhase">Golden day</div>
+						<div class="stamina-track" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" id="staminaBar">
+							<div id="staminaFill"></div>
+						</div>
+						<div class="status-row">
+							<span id="staminaHint">Stamina</span>
+							<span id="staminaValue">100%</span>
+						</div>
+					</div>
+					<input class="hud-toggle" type="checkbox" id="settingsToggle" aria-controls="settings" aria-label="Menu / Cài đặt">
+						<label class="hud-toggle-label menu-toggle" for="settingsToggle">
+							<span aria-hidden="true">☰</span>
+							<span class="sr-only">
+								<span class="text-en">Menu</span>
+								<span class="text-vi">Cài đặt</span>
+							</span>
+						</label>
+						<div id="settings">
+							<button id="languageToggle" type="button">
+								<span id="langVI" class="lang-inactive">VI</span> | <span id="langEN" class="lang-active">EN</span>
+							</button>
+							<button id="muteToggle" type="button" aria-pressed="false">♪ Sound</button>
+							<button id="resetCamera" type="button" aria-label="Reset camera">↻ Cam</button>
+							<button id="worldMapButton" type="button">Map</button>
+							<button id="worldStatsButton" type="button" hidden=""></button>
+							<button id="screenLandscape" type="button">
+								<span class="text-en">▱ Landscape</span>
+								<span class="text-vi">▱ Xoay ngang</span>
+							</button>
+
+							<button id="screenPortrait" type="button">
+								<span class="text-en">▯ Portrait</span>
+								<span class="text-vi">▯ Xoay dọc</span>
+							</button>
+
+							<button id="screenAuto" type="button">
+								<span class="text-en">↻ Auto rotate</span>
+								<span class="text-vi">↻ Tự động xoay</span>
+							</button>
+
+							<button id="screenFullscreen" type="button">
+								<span class="text-en">⛶ Fullscreen</span>
+								<span class="text-vi">⛶ Toàn màn hình</span>
+							</button>
+						</div>
+					</div>
+			</div>
+			<div id="labels"></div>
+			<div id="midHud">
+				<div id="questHud">
+					<input class="hud-toggle" type="checkbox" id="questToggle" aria-controls="journal" aria-label="Quest log / Nhật ký">
+						<label class="hud-toggle-label quest-toggle" for="questToggle">
+							<span aria-hidden="true">☷</span>
+							<span class="text-en">Quest log</span>
+							<span class="text-vi">Nhật ký</span>
+							<span class="toggle-chevron" aria-hidden="true">⌄</span>
+						</label>
+						<div id="journal"></div>
+					</div>
+				<div id="discoveryToast" role="status" aria-live="polite"></div>
+				<div id="toast" class="glass" role="status"></div>
+			</div>
+			<div id="controlDeck">
+				<div id="moveControls">
+					<div id="joystick" role="application" aria-label="Drag to steer the raft">
+						<span class="tick up">▲</span>
+						<span class="tick right">▶</span>
+						<span class="tick down">▼</span>
+						<span class="tick left">◀</span>
+						<div id="knob"></div>
+					</div>
+					<button type="button" id="boost">
+						<span id="boostLabel">Boost</span>
+						<span id="boostKey">HOLD / SHIFT</span>
+					</button>
+				</div>
+				<div id="hotbar" class="glass" aria-label="Inventory">
+					<button type="button" id="slot1" class="slot active" aria-label="Compass, key 1" aria-pressed="true">
+						<span class="keynum">1</span>
+						<span class="icon">🧭</span>
+						<small id="slotLabel1">Compass</small>
+					</button>
+					<button type="button" id="slot2" class="slot" aria-label="Axe, key 2" aria-pressed="false">
+						<span class="keynum">2</span>
+						<span class="icon">🪓</span>
+						<small id="slotLabel2">Axe</small>
+					</button>
+					<button type="button" id="slot3" class="slot" aria-label="Fishing rod, key 3" aria-pressed="false">
+						<span class="keynum">3</span>
+						<span class="icon">🎣</span>
+						<small id="slotLabel3">Fishing rod</small>
+					</button>
+					<button type="button" id="slot4" class="slot" aria-label="Wood and crafting, key 4" aria-expanded="false">
+						<span class="keynum">4</span>
+						<span class="count" id="wood">0</span>
+						<span class="icon">🪵</span>
+						<small id="slotLabel4">Wood</small>
+					</button>
+					<button type="button" id="slot5" class="slot" aria-label="Stone and repairs, key 5" aria-expanded="false">
+						<span class="keynum">5</span>
+						<span class="count" id="stone">0</span>
+						<span class="icon">🪨</span>
+						<small id="slotLabel5">Stone</small>
+					</button>
+				</div>
+				<div id="actionControls">
+					<button type="button" id="dock" disabled="">
+						<span id="dockLabel">Disembark</span>
+						<span id="dockKey">F</span>
+					</button>
+					<button id="action" disabled="" aria-label="Context action">
+						<span id="actionIcon">✧</span>
+						<span id="actionLabel">Action</span>
+						<span id="actionKey">E / SPACE</span>
+					</button>
+				</div>
+			</div>
+			<section id="craftPanel" hidden="" aria-label="Craft and repair">
+				<div class="craft-head">
+					<strong id="craftTitle">Craft &amp; repair</strong>
+					<button id="closeCraft" aria-label="Close crafting">×</button>
+				</div>
+				<div id="craftCounts"></div>
+				<div class="recipe">
+					<div>
+						<b id="raftRecipe">Reinforce raft</b>
+						<small id="raftRecipeCost">3 wood · 2 stone · faster sailing</small>
+						<small id="raftCost"></small>
+					</div>
+					<button id="craftRaft">Craft</button>
+				</div>
+				<div class="recipe">
+					<div>
+						<b id="lashRecipe">Repair lashings</b>
+						<small id="lashRecipeCost">2 wood · 1 stone · less boost fatigue</small>
+						<small id="lashCost"></small>
+					</div>
+					<button id="craftLash">Repair</button>
+				</div>
+			</section>
+		</div>
+		<div id="modal" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+			<div class="modal-card">
+				<div class="medallion">✧</div>
+				<h2 id="victoryTitle">The way is found!</h2>
+				<p id="victoryText">The forgotten compass glows once more. Your island adventure is complete.</p>
+				<div class="stats">
+					<div>
+						<strong>5 / 5</strong>
+						<span id="victoryIslands">Islands</span>
+					</div>
+					<div>
+						<strong id="finalWood">0</strong>
+						<span id="victoryWood">Wood</span>
+					</div>
+					<div>
+						<strong id="finalStone">0</strong>
+						<span id="victoryStone">Stone</span>
+					</div>
+				</div>
+				<button id="again">Play Again</button>
+			</div>
+		</div>
+		<div id="shipMapModal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+			<div class="ship-map-card">
+				<h2 id="mapTitle"></h2>
+				<p id="mapHelp"></p>
+				<b id="mapNorth"></b>
+				<div id="mapGrid">
+					<button class="map-tile" id="mapTile0">
+						<span class="map-art" id="mapArt0"></span>
+						<span id="mapText0"></span>
+					</button>
+					<button class="map-tile" id="mapTile1">
+						<span class="map-art" id="mapArt1"></span>
+						<span id="mapText1"></span>
+					</button>
+					<button class="map-tile" id="mapTile2">
+						<span class="map-art" id="mapArt2"></span>
+						<span id="mapText2"></span>
+					</button>
+					<button class="map-tile" id="mapTile3">
+						<span class="map-art" id="mapArt3"></span>
+						<span id="mapText3"></span>
+					</button>
+				</div>
+				<p id="mapClue" hidden=""></p>
+				<button id="mapClose"></button>
+			</div>
+		</div>
+		<div id="forgeModal" role="dialog" aria-modal="true" aria-labelledby="forgeTitle">
+			<div class="forge-card">
+				<h2 id="forgeTitle"></h2>
+				<p id="forgeHelp"></p>
+				<strong id="forgeCount"></strong>
+				<div id="forgeTrack" role="meter" aria-valuemin="0" aria-valuemax="100">
+					<div id="forgeZone"></div>
+					<div id="forgeMarker"></div>
+				</div>
+				<p id="forgeFeedback" role="status"></p>
+				<button id="forgeStrike" type="button"></button>
+				<button id="forgeClose" type="button"></button>
+			</div>
+		</div>
+		<div id="villageModal" role="dialog" aria-modal="true" aria-labelledby="villagePanelTitle">
+			<div class="village-card">
+				<h2 id="villagePanelTitle"></h2>
+				<p id="villagePanelText"></p>
+				<div id="villagePanelProgress"></div>
+				<div id="villagePanelButtons">
+					<button id="villageChoice0" type="button" hidden=""></button>
+					<button id="villageChoice1" type="button" hidden=""></button>
+					<button id="villageChoice2" type="button" hidden=""></button>
+					<button id="villageChoice3" type="button" hidden=""></button>
+				</div>
+				<button id="villagePanelClose" type="button"></button>
+			</div>
+		</div>
+		<div id="shrineModal" role="dialog" aria-modal="true" aria-labelledby="shrinePanelTitle">
+			<div class="shrine-card">
+				<h2 id="shrinePanelTitle"></h2>
+				<p id="shrinePanelText"></p>
+				<div id="shrinePanelStatus" role="status"></div>
+				<div id="worldChart" hidden="">
+					<button id="worldPin0" type="button"></button>
+					<button id="worldPin1" type="button"></button>
+					<button id="worldPin2" type="button"></button>
+					<button id="worldPin3" type="button"></button>
+					<button id="worldPin4" type="button"></button>
+					<button id="worldPin5" type="button"></button>
+					<button id="worldPin6" type="button"></button>
+				</div>
+				<div id="shrineChoices">
+					<button id="shrineChoice0" type="button" hidden=""></button>
+					<button id="shrineChoice1" type="button" hidden=""></button>
+					<button id="shrineChoice2" type="button" hidden=""></button>
+					<button id="shrineChoice3" type="button" hidden=""></button>
+					<button id="shrineChoice4" type="button" hidden=""></button>
+					<button id="shrineChoice5" type="button" hidden=""></button>
+					<button id="shrineChoice6" type="button" hidden=""></button>
+					<button id="shrineChoice7" type="button" hidden=""></button>
+					<button id="shrineChoice8" type="button" hidden=""></button>
+					<button id="shrineChoice9" type="button" hidden=""></button>
+				</div>
+				<button id="shrinePanelClose" type="button"></button>
+			</div>
+		</div>
+		<div id="error" role="alert">
+			<div class="modal-card">
+				<h2 id="errorTitle">Unable to set sail</h2>
+				<p id="errorText">Three.js could not load. Check your internet connection, then reload.</p>
+				<button id="retry" onclick="location.reload()">Retry</button>
+			</div>
+		</div>
+		<script defer="" src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+		<script defer="" src="core/state.js"></script>
+		<script defer="" src="core/audio.js"></script>
+		<script defer="" src="core/world.js"></script>
+		<script defer="" src="core/ui.js"></script>
+		<script defer="" src="islands/cay.js"></script>
+		<script defer="" src="islands/shipwreck.js"></script>
+		<script defer="" src="islands/fog.js"></script>
+		<script defer="" src="islands/volcano.js"></script>
+		<script defer="" src="islands/village.js"></script>
+		<script defer="" src="islands/shrine.js"></script>
+		<script defer="" src="core/loop.js"></script>
+
+		<script>
+			(function () {
+
+			"use strict";
+
+			function closeSettingsMenu() {
+
+			const menu =
+			document.getElementById("settingsToggle");
+
+			if (menu) {
+			menu.checked = false;
+			}
+			}
+
+			function stopScreenInput() {
+
+			if (typeof clearInput === "function") {
+			clearInput();
+			}
+			}
+
+			function screenNotice() {
+
+			const vietnamese =
+			document.documentElement.lang === "vi";
+
+			alert(
+			vietnamese
+			? "Trình duyệt không hỗ trợ chức năng này. Hãy thử mở game bằng Chrome hoặc Safari."
+			: "This browser does not support this feature. Try Chrome or Safari."
+			);
+			}
+
+			function changeScreenMode(mode) {
+
+			stopScreenInput();
+
+			closeSettingsMenu();
+
+			if (
+			window.parent !== window &&
+			typeof window.parent.setDriftwoodView
+			=== "function"
+			) {
+
+			window.parent.setDriftwoodView(mode);
+
+			} else {
+
+			screenNotice();
+			}
+			}
+
+			document
+			.getElementById("screenLandscape")
+			.addEventListener("click", function () {
+
+			changeScreenMode("landscape");
+			});
+
+			document
+			.getElementById("screenPortrait")
+			.addEventListener("click", function () {
+
+			changeScreenMode("portrait");
+			});
+
+			document
+			.getElementById("screenAuto")
+			.addEventListener("click", function () {
+
+			changeScreenMode("auto");
+			});
+
+			document
+			.getElementById("screenFullscreen")
+			.addEventListener("click", async function () {
+
+			stopScreenInput();
+
+			closeSettingsMenu();
+
+			if (
+			window.parent !== window &&
+			typeof window.parent
+			.toggleDriftwoodFullscreen === "function"
+			) {
+
+			const success =
+			await window.parent
+			.toggleDriftwoodFullscreen();
+
+			if (!success) {
+			screenNotice();
+			}
+
+			} else {
+
+			screenNotice();
+			}
+			});
+
+			})();
+		</script>
+
+
+	</body>
+</html>

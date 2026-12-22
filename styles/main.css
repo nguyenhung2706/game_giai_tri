@@ -376,3 +376,70 @@ button:focus-visible,.hud-toggle:focus-visible+.hud-toggle-label{outline:2px sol
   #questHud #journal{flex:1 1 0;min-width:0;max-height:100%}
   #midHud #discoveryToast,#midHud #toast{left:75%;max-width:48%}
 }
+/* =========================================
+   DRIFTWOOD COMPASS - SCREEN MODE CONTROLS
+   ========================================= */
+
+#screenLandscape,
+#screenPortrait,
+#screenAuto,
+#screenFullscreen {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 246, 212, 0.25);
+    background: rgba(15, 65, 72, 0.95);
+    color: #fff4d5;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: normal;
+    pointer-events: auto;
+}
+
+#screenLandscape:active,
+#screenPortrait:active,
+#screenAuto:active,
+#screenFullscreen:active {
+    background: #ffcf74;
+    color: #183f43;
+}
+
+@media (pointer: coarse), (max-width: 1100px) {
+
+    #metaHud #settings {
+        width: min(260px, 85vw);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #screenLandscape,
+    #screenPortrait,
+    #screenAuto,
+    #screenFullscreen {
+        min-height: 44px;
+        font-size: 12px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 420px) {
+
+    #metaHud #settings {
+        max-height: 65vh;
+        max-height: 65dvh;
+        overflow-y: auto;
+    }
+}
+
+/* Không cần xoay giả lập trên máy tính thông thường. */
+@media (pointer: fine) and (min-width: 1101px) {
+
+    #screenLandscape,
+    #screenPortrait,
+    #screenAuto {
+        display: none !important;
+    }
+}
