@@ -56,5 +56,18 @@
 <script defer src="islands/village.js"></script>
 <script defer src="islands/shrine.js"></script>
 <script defer src="core/loop.js"></script>
+	<script defer="" src="core/loop.js"></script>
+	<script>
+		(function () {
+		const mq = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
+		function applyForceLandscape() {
+		document.documentElement.classList.toggle("force-landscape", mq.matches);
+		}
+		applyForceLandscape();
+		mq.addEventListener?.("change", applyForceLandscape);
+		window.addEventListener("resize", applyForceLandscape);
+		window.addEventListener("orientationchange", applyForceLandscape);
+		})();
+	</script>
 </body>
 </html>
