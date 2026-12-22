@@ -588,3 +588,28 @@ button:focus-visible,.hud-toggle:focus-visible+.hud-toggle-label{outline:2px sol
             minmax(var(--action-size), 1fr);
     }
 }
+/* FIX JOYSTICK POSITION IN FULLSCREEN MODE */
+
+@media (max-width: 1100px),
+       (pointer: coarse),
+       (max-height: 540px) {
+
+    #moveControls {
+        display: flex;
+
+        justify-content: flex-start;
+        align-items: flex-start;
+
+        justify-self: start;
+        align-self: end;
+
+        width: max-content;
+        margin: 0;
+        padding: 0;
+    }
+
+    #moveControls #joystick {
+        flex-shrink: 0;
+        margin: 0;
+    }
+}
