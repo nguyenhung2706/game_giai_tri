@@ -129,10 +129,7 @@
 						<span class="tick left">◀</span>
 						<div id="knob"></div>
 					</div>
-					<button type="button" id="boost">
-						<span id="boostLabel">Boost</span>
-						<span id="boostKey">HOLD / SHIFT</span>
-					</button>
+					
 				</div>
 				<div id="hotbar" class="glass" aria-label="Inventory">
 					<button type="button" id="slot1" class="slot active" aria-label="Compass, key 1" aria-pressed="true">
@@ -164,15 +161,22 @@
 					</button>
 				</div>
 				<div id="actionControls">
+					<button type="button" id="boost">
+						<span id="boostLabel">Boost</span>
+						<span id="boostKey">HOLD / SHIFT</span>
+					</button>
+
 					<button type="button" id="dock" disabled="">
 						<span id="dockLabel">Disembark</span>
 						<span id="dockKey">F</span>
 					</button>
+
 					<button id="action" disabled="" aria-label="Context action">
 						<span id="actionIcon">✧</span>
 						<span id="actionLabel">Action</span>
 						<span id="actionKey">E / SPACE</span>
 					</button>
+
 				</div>
 			</div>
 			<section id="craftPanel" hidden="" aria-label="Craft and repair">
@@ -324,113 +328,7 @@
 		<script defer="" src="islands/village.js"></script>
 		<script defer="" src="islands/shrine.js"></script>
 		<script defer="" src="core/loop.js"></script>
-
-		<script>
-			(function () {
-
-			"use strict";
-
-			function closeSettingsMenu() {
-
-			const menu =
-			document.getElementById("settingsToggle");
-
-			if (menu) {
-			menu.checked = false;
-			}
-			}
-
-			function stopScreenInput() {
-
-			if (typeof clearInput === "function") {
-			clearInput();
-			}
-			}
-
-			function screenNotice() {
-
-			const vietnamese =
-			document.documentElement.lang === "vi";
-
-			alert(
-			vietnamese
-			? "Trình duyệt không hỗ trợ chức năng này. Hãy thử mở game bằng Chrome hoặc Safari."
-			: "This browser does not support this feature. Try Chrome or Safari."
-			);
-			}
-
-			function changeScreenMode(mode) {
-
-			stopScreenInput();
-
-			closeSettingsMenu();
-
-			if (
-			window.parent !== window &&
-			typeof window.parent.setDriftwoodView
-			=== "function"
-			) {
-
-			window.parent.setDriftwoodView(mode);
-
-			} else {
-
-			screenNotice();
-			}
-			}
-
-			document
-			.getElementById("screenLandscape")
-			.addEventListener("click", function () {
-
-			changeScreenMode("landscape");
-			});
-
-			document
-			.getElementById("screenPortrait")
-			.addEventListener("click", function () {
-
-			changeScreenMode("portrait");
-			});
-
-			document
-			.getElementById("screenAuto")
-			.addEventListener("click", function () {
-
-			changeScreenMode("auto");
-			});
-
-			document
-			.getElementById("screenFullscreen")
-			.addEventListener("click", async function () {
-
-			stopScreenInput();
-
-			closeSettingsMenu();
-
-			if (
-			window.parent !== window &&
-			typeof window.parent
-			.toggleDriftwoodFullscreen === "function"
-			) {
-
-			const success =
-			await window.parent
-			.toggleDriftwoodFullscreen();
-
-			if (!success) {
-			screenNotice();
-			}
-
-			} else {
-
-			screenNotice();
-			}
-			});
-
-			})();
-		</script>
-
+		
 
 	</body>
 </html>

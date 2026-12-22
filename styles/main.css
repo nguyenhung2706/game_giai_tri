@@ -443,3 +443,148 @@ button:focus-visible,.hud-toggle:focus-visible+.hud-toggle-label{outline:2px sol
         display: none !important;
     }
 }
+/* =========================================
+   MOBILE CONTROLS - RIGHT HAND BOOST
+   ========================================= */
+
+@media (max-width: 1100px),
+       (pointer: coarse),
+       (max-height: 540px) {
+
+    #moveControls {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+    }
+
+    #actionControls {
+        display: grid;
+
+        --aux-size: 68px;
+
+        grid-template-columns:
+            var(--aux-size)
+            var(--action-size);
+
+        grid-template-rows: auto auto;
+
+        grid-template-areas:
+            "dock action"
+            "boost action";
+
+        gap: 5px;
+        width: max-content;
+
+        justify-self: end;
+        align-items: end;
+        justify-content: end;
+    }
+
+    #actionControls #boost {
+        grid-area: boost;
+
+        position: relative;
+        inset: auto;
+        transform: none;
+
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        min-height: 44px;
+
+        padding: 6px 4px;
+        margin: 0;
+
+        font-size: 12px;
+
+        pointer-events: auto;
+        touch-action: none;
+
+        z-index: 10;
+    }
+
+    #actionControls #dock {
+        grid-area: dock;
+
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        min-height: 44px;
+
+        padding: 5px 3px;
+
+        font-size: 10px;
+    }
+
+    #actionControls #action {
+        grid-area: action;
+        align-self: end;
+    }
+
+    #boost.held {
+        background: #ffcf74;
+        color: #183f43;
+    }
+}
+
+/* Điện thoại nằm ngang */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+    #hud {
+        --hud-pad: 5px;
+    }
+
+    #controlDeck {
+        grid-template-columns:
+            minmax(var(--joy-size), 1fr)
+            auto
+            minmax(
+                calc(var(--action-size) + 68px + 5px),
+                1fr
+            );
+
+        gap: 5px;
+    }
+}
+
+/* Điện thoại nằm dọc */
+
+@media (orientation: portrait) and (max-width: 900px) {
+
+    #actionControls {
+        --aux-size: 60px;
+    }
+}
+
+/* Điện thoại có màn hình đặc biệt nhỏ */
+
+@media (orientation: landscape) and (max-width: 510px),
+       (orientation: portrait) and (max-width: 350px) {
+
+    #actionControls {
+        grid-template-columns: var(--action-size);
+
+        grid-template-areas:
+            "dock"
+            "boost"
+            "action";
+
+        gap: 4px;
+    }
+
+    #actionControls #boost,
+    #actionControls #dock {
+        min-height: 44px;
+    }
+}
+
+@media (orientation: landscape) and (max-width: 510px) {
+
+    #controlDeck {
+        grid-template-columns:
+            minmax(var(--joy-size), 1fr)
+            auto
+            minmax(var(--action-size), 1fr);
+    }
+}
