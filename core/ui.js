@@ -1,7 +1,9 @@
+
 "use strict";
 
 function applyStaticLanguage(){
- document.documentElement&&(document.documentElement.lang=language);document.title=t("brandTitle")+" V1.0 • Adventure — "+t("brandSubtitle");
+ document.documentElement&&(document.documentElement.lang=language);document.title=t("brandTitle")+" V1.2a • Adventure — "+t("brandSubtitle");
+ raftRenderLabels();
  for(const id of ["brandTitle","brandSubtitle","compassTitle","helpMove","helpAction","helpTool","helpOrbit","resetCamera","slotLabel1","slotLabel2","slotLabel3","slotLabel4","slotLabel5","craftTitle","raftRecipe","raftRecipeCost","lashRecipe","lashRecipeCost","craftRaft","craftLash","victoryTitle","victoryText","victoryIslands","victoryWood","victoryStone","again","errorTitle","retry","loading"])$(id).textContent=t(id);
  $("resetCamera").setAttribute("aria-label",t("resetCameraLabel"));$("resetCamera").title=t("resetCameraLabel");$("boostKey").textContent=t("hold");$("actionKey").textContent=t("actionKey");$("languageToggle").setAttribute("aria-label",t("lang"));$("muteToggle").textContent=t(muted?"mute":"sound");$("muteToggle").setAttribute("aria-label",t("soundToggle"));$("muteToggle").setAttribute("aria-pressed",String(muted));
  for(const [id,key] of [["hud","game"],["compass","nav"],["joystick","joystick"],["hotbar","inventory"],["craftPanel","craftTitle"],["closeCraft","closeCraft"],["staminaBar","stamina"]])$(id).setAttribute("aria-label",t(key));
@@ -68,7 +70,7 @@ function craft(which){if(completed||!craftSlot)return;const isRaft=which==="raft
  wood-=w;stone-=s;if(isRaft){raftUpgrade=true;reinforceVisual.visible=true;toast("reinforced")}else{lashUpgrade=true;lashingVisual.visible=true;toast("repaired")}syncProgress();updateHUD();saveGame();
 }
 function selectSlot(n){
- if(completed||shipMapOpen||forgeOpen||villagePanel||shrinePanel)return;
+ if(raftBuildOpen||completed||shipMapOpen||forgeOpen||villagePanel||shrinePanel)return;
  if(n>=4){if(craftSlot===n){closeCraft();return}craftSlot=n;$("craftPanel").hidden=false;for(let k=4;k<=5;k++){$("slot"+k).classList.toggle("resource-open",k===n);$("slot"+k).setAttribute("aria-expanded",String(k===n))}updateCraft();return}
  closeCraft();if(n!==3)cancelFishing();if(n===1){inspectUntil=time+3.0;toast("compassTo",{island:target().key})}
  if(n!==1)inspectUntil=0;
@@ -99,12 +101,12 @@ function syncProgress(){
  fogSignal.hidden=!fogOnFoot()||stage!=="echo";
  if(!fogSignal.hidden){const c=fogBellCue(),dir=c.ahead<-.55?"fogBehind":c.pan<-.35?"fogLeft":c.pan>.35?"fogRight":"fogAhead";fogPulse.style.opacity=String(.35+.65*c.strength);fogPulse.style.transform="scale("+(1+.28*Math.sin(time*4)*c.strength)+")";fogSignalText.textContent=t("fogBell")+" · "+t(dir)+" · "+t(c.strength>.7?"fogStrong":c.strength>.38?"fogNear":"fogFaint")+(fogHintShown?" · "+t("fogHintActive"):"")}
 
- $("objective").textContent=!q?(shipOnFoot()?(hasHook()?t("shipComplete"):!shipMapReady()?t("shipPieces",{n:questValue(ship,"pieces")})+" · "+shipQuestHint():!questComplete(ship,"map")?t("shipAssemble"):questValue(ship,"treasure")?t("shipDigProgress",{n:questValue(ship,"treasure")}):t("shipHunt")):dest===ship?t(boatDistance(ship)<=ship.r+7.5?"shipLanding":"sailShip"):t("nextChapter")):mode!==ON_FOOT||footIsland!==cay?t(boatDistance(cay)<=cay.r+7.5&&nearestDock()===cay?"walkQuest":"sailCay"):timberCount()>=4&&!questComplete(cay,"bridge")?t("carryToBridge",{n:questValue(cay,"bridge")}):t(q.text,{n:questValue(cay,q.id),total:q.goal});
+ $("objective").textContent=!q?(shipOnFoot()?(hasHook()?t("shipComplete"):!shipMapReady()?t("shipPieces",{n:questValue(ship,"pieces")})+" · "+shipQuestHint():!questComplete(ship,"map")?t("shipAssemble"):questValue(ship,"treasure")?t("shipDigProgress",{n:questValue(ship,"treasure")}):t("shipHunt")):dest===ship?t(boatDistance(ship)<=ship.r+7.5+raftDockBonus()?"shipLanding":"sailShip"):t("nextChapter")):mode!==ON_FOOT||footIsland!==cay?t(boatDistance(cay)<=cay.r+7.5+raftDockBonus()&&nearestDock()===cay?"walkQuest":"sailCay"):timberCount()>=4&&!questComplete(cay,"bridge")?t("carryToBridge",{n:questValue(cay,"bridge")}):t(q.text,{n:questValue(cay,q.id),total:q.goal});
  if(!q&&islandComplete(ship)){
-  $("objective").textContent=fogOnFoot()?(stage==="done"?t("fogComplete"):stage==="echo"?t("fogEchoQuest",{n:questValue(fogIsland,"echo")})+" · "+t("fogListen"):stage==="parts"?t("fogPartQuest",{n:questValue(fogIsland,"parts")}):stage==="carve"?t("fogCarveQuest",{n:fogState.clues.filter(Boolean).length}):stage==="lanterns"?t("fogLanternQuest",{n:questValue(fogIsland,"lanterns")}):t("fogRingQuest")):dest===fogIsland?t(boatDistance(fogIsland)<=fogIsland.r+7.5?"fogLanding":"sailFog"):t("nextChapter");
+  $("objective").textContent=fogOnFoot()?(stage==="done"?t("fogComplete"):stage==="echo"?t("fogEchoQuest",{n:questValue(fogIsland,"echo")})+" · "+t("fogListen"):stage==="parts"?t("fogPartQuest",{n:questValue(fogIsland,"parts")}):stage==="carve"?t("fogCarveQuest",{n:fogState.clues.filter(Boolean).length}):stage==="lanterns"?t("fogLanternQuest",{n:questValue(fogIsland,"lanterns")}):t("fogRingQuest")):dest===fogIsland?t(boatDistance(fogIsland)<=fogIsland.r+7.5+raftDockBonus()?"fogLanding":"sailFog"):t("nextChapter");
  }
  if(!q&&islandComplete(fogIsland)){
-  const vstage=volcStage();$("objective").textContent=volcOnFoot()?(vstage==="done"?t("volcComplete"):vstage==="lava"?t("volcCross",{n:Math.min(3,volcState.checkpoint)}):vstage==="ore"?t("volcCaveQuest",{n:questValue(volcano,"ore")}):vstage==="clue"?t("volcClueQuest",{n:volcState.clues.filter(Boolean).length}):vstage==="gates"?t("volcGateQuest",{n:questValue(volcano,"gates")}):t("volcForgeQuest",{n:questValue(volcano,"forge")})):dest===volcano?t(boatDistance(volcano)<=volcano.r+7.5?"volcLanding":"sailVolcano"):t("nextChapter");
+  const vstage=volcStage();$("objective").textContent=volcOnFoot()?(vstage==="done"?t("volcComplete"):vstage==="lava"?t("volcCross",{n:Math.min(3,volcState.checkpoint)}):vstage==="ore"?t("volcCaveQuest",{n:questValue(volcano,"ore")}):vstage==="clue"?t("volcClueQuest",{n:volcState.clues.filter(Boolean).length}):vstage==="gates"?t("volcGateQuest",{n:questValue(volcano,"gates")}):t("volcForgeQuest",{n:questValue(volcano,"forge")})):dest===volcano?t(boatDistance(volcano)<=volcano.r+7.5+raftDockBonus()?"volcLanding":"sailVolcano"):t("nextChapter");
  }
  if(fogOnFoot()&&hasBrightLantern())$("objective").textContent=t("fogComplete");if(shipOnFoot()&&hasHook())$("objective").textContent=t("shipComplete");
  volcRow.hidden=!viewingVolc;volcRow.textContent=t("volcSecrets",{n:volcState.secrets.filter(Boolean).length})+(hasBetterAxe()?" · "+t("volcAxe"):"");volcReward.hidden=!hasBetterAxe()||viewingVolc;volcReward.textContent=t("volcAxe");
@@ -112,7 +114,7 @@ function syncProgress(){
  volcTiming.hidden=!volcOnFoot()||Math.abs(person.position.z-volcano.z+3.5)>17;
  if(!volcTiming.hidden){const x=person.position.x-volcano.x,z=person.position.z-volcano.z;let best=0,d=Infinity;VOLC_STONES.forEach((o,k)=>{const dd=Math.hypot(x-o.x,z-o.z);if(dd<d){best=k;d=dd}});const st=volcStoneStatus(best);volcTiming.classList.toggle("warn",st.warn);volcTiming.classList.toggle("sunk",!st.safe);volcTiming.textContent=st.stable?t("volcStable"):t(st.warn?"volcWarning":st.safe?"volcReady":"volcSunk")+" · "+Math.ceil(st.remain)+"s"}
  if(!q&&islandComplete(volcano)){
-  const vs=villageStage();$("objective").textContent=villageOnFoot()?(vs==="done"?t("villageComplete"):vs==="meet"?t("villageMeetQuest",{n:questValue(village,"meet")}):vs==="fish"?t("villageCatchQuest",{n:questValue(village,"fish")})+" · "+t(VILLAGE_FISH[villageState.caught.findIndex(x=>!x)]||"villageFishHint"):vs==="deliver"?t("villageDeliverQuest",{n:questValue(village,"deliver")}):vs==="feast"?t("villageFeastQuest",{n:questValue(village,"feast")}):t("villageLightQuest")):dest===village?(vs==="fish"&&!villageState.caught[3]&&mode===SAILING&&boatDistance(village)<village.r+100?t(dayClock>=.58&&dayClock<.88?"villageOpenSeaHint":"villageNightHint"):t(boatDistance(village)<=village.r+7.5?"villageLanding":"sailVillage")):t("nextChapter");
+  const vs=villageStage();$("objective").textContent=villageOnFoot()?(vs==="done"?t("villageComplete"):vs==="meet"?t("villageMeetQuest",{n:questValue(village,"meet")}):vs==="fish"?t("villageCatchQuest",{n:questValue(village,"fish")})+" · "+t(VILLAGE_FISH[villageState.caught.findIndex(x=>!x)]||"villageFishHint"):vs==="deliver"?t("villageDeliverQuest",{n:questValue(village,"deliver")}):vs==="feast"?t("villageFeastQuest",{n:questValue(village,"feast")}):t("villageLightQuest")):dest===village?(vs==="fish"&&!villageState.caught[3]&&mode===SAILING&&boatDistance(village)<village.r+100?t(dayClock>=.58&&dayClock<.88?"villageOpenSeaHint":"villageNightHint"):t(boatDistance(village)<=village.r+7.5+raftDockBonus()?"villageLanding":"sailVillage")):t("nextChapter");
  }
  if(volcOnFoot()&&hasBetterAxe())$("objective").textContent=t("volcComplete");if(fogOnFoot()&&hasBrightLantern())$("objective").textContent=t("fogComplete");if(shipOnFoot()&&hasHook())$("objective").textContent=t("shipComplete");
  villageRow.hidden=!viewingVillage;villageRow.textContent=t("villageSecretCount",{n:Number(villageState.golden)+Number(villageState.journal)})+(villageOnFoot()&&villageStage()==="fish"?" · "+t(villageHabitat()>=0?"villageFishHint":!villageState.caught[3]&&villageState.caught.slice(0,3).every(Boolean)?"villageNightHint":"villageCatchQuest",{n:questValue(village,"fish")}):"");
@@ -120,13 +122,13 @@ function syncProgress(){
  const ss=shrineStage();
  if(shrineOnFoot())$("objective").textContent=ss==="gate"?t("shrineTrials",{n:questValue(shrine,"gate")}):ss==="statues"?t("shrineStatues",{n:questValue(shrine,"statues")}):ss==="compass"?t("shrineAssemble"):ss==="ending"?t("shrineEndQuest"):t("shrineDone");
  else if(adventureDone())$("objective").textContent=t("shrineDone")+" · "+islandName(target());
- else if(dest===shrine&&mode===SAILING)$("objective").textContent=t(boatDistance(shrine)<=shrine.r+7.5?"shrineLanding":"shrineSail");
+ else if(dest===shrine&&mode===SAILING)$("objective").textContent=t(boatDistance(shrine)<=shrine.r+7.5+raftDockBonus()?"shrineLanding":"shrineSail");
  shrineRow.hidden=!shrineOnFoot();shrineRow.textContent=ss==="statues"?t("shrineClues",{n:shrineState.clues.filter(Boolean).length}):t("shrineSecretCount",{n:Number(shrineState.secret)});
  if(shrineOnFoot()){timberRow.style.display="none";fogRewardRow.hidden=true;volcReward.hidden=true;villageRecipeRow.hidden=true}
  const mapShortcut=t(shipOnFoot()&&shipMapReady()?"worldMapAlternate":"worldMapShortcut");
  $("worldMapButton").textContent=mapShortcut;$("worldMapButton").title=t("mapControlHint");$("worldMapButton").setAttribute("aria-label",mapShortcut);$("worldStatsButton").textContent=t("worldStats");$("worldStatsButton").hidden=!adventureDone();
  $("compass").classList.toggle("shrine-target",dest===shrine||adventureDone());
- updateStatus();updateCraft();
+ updateStatus();updateCraft();raftUpdateHUD();
 }
 
 const actionInfo={shrineHook:"⚓",shrineLantern:"🕯",shrineAxe:"🪓",shrineEquip:"🪓",shrineRead:"📖",shrineRotate:"↻",shrineAltar:"✧",shrineEnding:"✧",shrineRoom:"✧",shrineRoomLocked:"🔒",villageTalk:"💬",villageDeliver:"🐟",villageCamp:"🔥",villageFeast:"🍲",villageLight:"✦",villageJournal:"📖",volcOre:"💎",volcRead:"✧",volcGate:"⚙",volcForge:"🔨",volcHotSpring:"♨",volcJournal:"📖",volcHardwood:"🪓",fogHook:"⚓",fogRead:"✧",fogLight:"🕯",fogRing:"🔔",fogGhost:"⛵",fogBottle:"🍾",shipCrate:"📦",shipKey:"🔑",shipDoor:"🔑",shipDoorNeed:"🔒",shipPiece:"🗺",shipPlank:"🪵",shipTrack:"👣",shipMapRead:"🗺",shipDig:"⛏",shipBottle:"🍾",shipChest:"📦",shipChestLocked:"🔒",carry:"🪵",chop:"🪓",equipAxe:"🪓",bridge:"🛠",bridgeWait:"🛠",sailReward:"⛵",secret:"✦",collect:"🪵",harvest:"🪓",explore:"✧",loot:"📦",cast:"🎣",wait:"🎣",reel:"🐟",reeling:"🎣",rest:"✦"};
@@ -148,7 +150,7 @@ function updateHUD(){
  if(time>discoveryUntil)$("discoveryToast").classList.remove("show");
 }
 
-function switchLanguage(){language=language==="en"?"vi":"en";writeStore("driftwood.lang",language);applyStaticLanguage();renderer.domElement.setAttribute("aria-label",t("scene"));if(lastToast)$("toast").textContent=toastText(lastToast);if(lastDiscovery)$("discoveryToast").textContent=t("discover",{island:islandName(lastDiscovery)});if(shipMapOpen)renderShipMap();if(forgeOpen)renderForge();if(villagePanel)renderVillagePanel();if(shrinePanel)renderShrinePanel();updateHUD()}
+function switchLanguage(){language=language==="en"?"vi":"en";writeStore("driftwood.lang",language);applyStaticLanguage();renderer.domElement.setAttribute("aria-label",t("scene"));if(lastToast)$("toast").textContent=toastText(lastToast);if(lastDiscovery)$("discoveryToast").textContent=t("discover",{island:islandName(lastDiscovery)});if(shipMapOpen)renderShipMap();if(forgeOpen)renderForge();if(villagePanel)renderVillagePanel();if(shrinePanel)renderShrinePanel();if(raftBuildOpen)raftRenderBuild();updateHUD()}
 
 function initUIEvents(){
 $("resetCamera").addEventListener("click",e=>{resetCameraView();if(e?.detail>0)$("resetCamera").blur?.()});

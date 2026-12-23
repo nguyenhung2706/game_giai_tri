@@ -1,3 +1,4 @@
+
 "use strict";
 
 // Called by core/loop.js before constructing the individual islands.
@@ -203,7 +204,7 @@ hookMesh=mesh(hookVisual,new T.TorusGeometry(.24,.07,6,10,Math.PI*1.55),mat(0x99
 hookMesh.rotation.z=-.35;
 hookVisual.visible=false;
 woodColors=[0xa36e48,0xb88355,0x91613d,0xc08a58,0x9d704d];
-for(let j=0;j<7;j++){const z=(j-3)*.57;const o=log(floating,0,.25,z,3.85+(j%3)*.13,0,woodColors[j%5]);o.scale.y=1.16}
+// Square deck tiles are installed by raftInit() after the permanent equipment.
 for(const x of [-1.19,1.19])box(floating,mat(0x8b603e),x,.58,0,.14,.16,4.0);
 for(const x of [-1.27,1.27])for(const z of [-1.64,1.64]){const o=box(floating,mat(0xd1b383),x,.68,z,.23,.13,.27);o.rotation.y=.25}
 mast=segment(floating,mat(0x815237),[.15,.6,.14],[.15,4.12,.14],.105);
@@ -348,6 +349,7 @@ for(const x of [-1.83,1.83])box(reinforceVisual,mat(0xc29464),x,.47,0,.12,.19,3.
 reinforceVisual.visible=false;
 lashingVisual=new T.Group();
 floating.add(lashingVisual);
+
 for(const x of [-1.25,1.25])for(const z of [-1.5,1.5])box(lashingVisual,mat(0xe2c388),x,.73,z,.35,.12,.19);
 lashingVisual.visible=false;
 lootItems=[];
@@ -435,7 +437,7 @@ function updateQuestVisuals(){orbitCache.valid=false;updateShipVisuals();updateF
 function shortestAngleLerp(a,b,f){return a+angleWrap(b-a)*f}
 function updateRig(dt){
  fogHandHook.visible=fogOnFoot()&&time<fogHookUntil;
- const stride=mode===ON_FOOT?clamp(walkSpeed/4.2,0,1.4):0,phase=walkPhase*1.5,step=Math.sin(phase),a=1-Math.exp(-dt*12);
+ const stride=(mode===ON_FOOT||raftWalking)?clamp(walkSpeed/4.2,0,1.4):0,phase=walkPhase*1.5,step=Math.sin(phase),a=1-Math.exp(-dt*12);
  const ease=(obj,axis,v)=>{obj.rotation[axis]+=(v-obj.rotation[axis])*a};
  hips.position.y+=(.66+Math.abs(step)*.040*stride+Math.sin(time*2.4)*.009-hips.position.y)*a;
  ease(leftLeg,"x",step*.60*stride);ease(rightLeg,"x",-step*.60*stride);ease(leftKnee,"x",Math.max(0,-step)*.42*stride);ease(rightKnee,"x",Math.max(0,step)*.42*stride);
@@ -468,20 +470,20 @@ function objectivePoint(i,p){if(i===shrine){if(!shrineOnFoot())return {x:i.x,z:i
  return {x:cay.x,z:cay.z-26};
 }
 
-function nearestDock(){let best=null,bestDist=Infinity;for(const i of islands){if(!i.playable||!isUnlocked(i))continue;const d=boatDistance(i);if(i===cay&&!questComplete(cay,"bridge")&&boat.position.z<i.z+8)continue;if(i===ship&&!islandComplete(ship)&&boat.position.z<i.z+8)continue;if(i===fogIsland&&!islandComplete(fogIsland)&&boat.position.z<i.z+8)continue;if(i===volcano&&boat.position.z<i.z+8)continue;if(i===village&&!islandComplete(village)&&boat.position.z<i.z+8)continue;if(i===shrine&&!adventureDone()&&(boat.position.z<i.z+i.r*.76||Math.abs(boat.position.x-i.x)>i.r*.55))continue;if(d<=i.r+7.5&&d<bestDist){best=i;bestDist=d}}return best}
-function canBoard(){return mode===ON_FOOT&&footIsland&&Math.hypot(person.position.x-boat.position.x,person.position.z-boat.position.z)<=13}
+function nearestDock(){let best=null,bestDist=Infinity;for(const i of islands){if(!i.playable||!isUnlocked(i))continue;const d=boatDistance(i);if(i===cay&&!questComplete(cay,"bridge")&&boat.position.z<i.z+8)continue;if(i===ship&&!islandComplete(ship)&&boat.position.z<i.z+8)continue;if(i===fogIsland&&!islandComplete(fogIsland)&&boat.position.z<i.z+8)continue;if(i===volcano&&boat.position.z<i.z+8)continue;if(i===village&&!islandComplete(village)&&boat.position.z<i.z+8)continue;if(i===shrine&&!adventureDone()&&(boat.position.z<i.z+i.r*.76||Math.abs(boat.position.x-i.x)>i.r*.55))continue;if(d<=i.r+7.5+raftDockBonus()&&d<bestDist){best=i;bestDist=d}}return best}
+function canBoard(){return mode===ON_FOOT&&footIsland&&Math.hypot(person.position.x-boat.position.x,person.position.z-boat.position.z)<=13+raftDockBonus()}
 function groundHeight(i,x,z){if(i===shrine){const lx=x-i.x,lz=z-i.z;if(Math.abs(lx)<5.5&&lz>=41&&lz<=57)return .8+clamp(Math.floor((57-lz)/2),0,7)*.085;if(Math.abs(lx)<6&&lz>21&&lz<41||Math.abs(lx)<18.5&&lz>-20&&lz<21||Math.abs(lx)<12.5&&lz>-44&&lz<-24)return 1.11;}if(i===village){const lx=x-i.x,lz=z-i.z;if(Math.abs(lx)<2.6&&lz>30&&lz<45)return 1.04;if(Math.abs(lx+17)<5&&VILLAGE_BRIDGES.some(q=>Math.abs(lz-q)<1.65))return 1.26;}if(i===volcano){const lx=x-i.x,lz=z-i.z;if(volcMid(lx,lz)||volcSafeStone(lx,lz)>=0)return 1.36;if(volcInCave(lx,lz))return 1.01;if(Math.hypot(lx-1,lz+33)<4.6)return 1.20;}if(i===fogIsland){const lx=x-i.x,lz=z-i.z,d=Math.hypot(lx,lz+31);if(fogOnWalkway(lx,lz))return 1.28;if(d<5.1)return 1.54;if(d<8)return 1.26;}if(i===ship){const lx=x-i.x,lz=z-i.z;if(shipOnPlank(lx,lz))return 1.23;if(lx>2&&lx<12&&lz>-12&&lz<13)return 1.11;}if(i===cay&&questComplete(cay,"bridge")&&Math.abs(x-i.x)<2&&Math.abs(z-i.z)<4.4)return 1.21;return Math.hypot(x-i.x,z-i.z)<i.r*.79?.94:.77}
 function toggleBoard(){
- if(completed||shipMapOpen||forgeOpen||villagePanel||shrinePanel)return;
- if(mode===SAILING){const i=nearestDock();if(!i){toast(boatDistance(cay)<cay.r+10?"southShore":boatDistance(ship)<ship.r+10&&isUnlocked(ship)?"shipLanding":boatDistance(fogIsland)<fogIsland.r+10&&isUnlocked(fogIsland)?"fogLanding":boatDistance(volcano)<volcano.r+10&&isUnlocked(volcano)?"volcLanding":boatDistance(village)<village.r+10&&isUnlocked(village)?"villageLanding":boatDistance(shrine)<shrine.r+10&&isUnlocked(shrine)?"shrineLanding":islands.some(i=>(!i.playable||!isUnlocked(i))&&boatDistance(i)<i.r+12)?"mistMessage":"shore");return}shipCrossRun=false;cancelFishing();closeCraft();speed=0;clearInput();resetFoam();wake.visible=false;
+ if(completed||raftBuildOpen||shipMapOpen||forgeOpen||villagePanel||shrinePanel)return;
+ if(mode===SAILING){const i=nearestDock();if(!i){toast(boatDistance(cay)<cay.r+10?"southShore":boatDistance(ship)<ship.r+10&&isUnlocked(ship)?"shipLanding":boatDistance(fogIsland)<fogIsland.r+10&&isUnlocked(fogIsland)?"fogLanding":boatDistance(volcano)<volcano.r+10&&isUnlocked(volcano)?"volcLanding":boatDistance(village)<village.r+10&&isUnlocked(village)?"villageLanding":boatDistance(shrine)<shrine.r+10&&isUnlocked(shrine)?"shrineLanding":islands.some(i=>(!i.playable||!isUnlocked(i))&&boatDistance(i)<i.r+12)?"mistMessage":"shore");return}raftReturnHelm();shipCrossRun=false;cancelFishing();closeCraft();speed=0;clearInput();resetFoam();wake.visible=false;
   let dx=boat.position.x-i.x,dz=boat.position.z-i.z,d=Math.hypot(dx,dz);if(d<.001){dx=1;dz=0;d=1}
   footIsland=i;footViewYaw=camYaw;footHeading=Math.atan2(dx,dz);walkSpeed=walkPhase=0;sailVX=sailVZ=footVX=footVZ=0;
   scene.add(person);person.position.set(i.x+dx/d*i.r*.90,0,i.z+dz/d*i.r*.90);person.position.y=groundHeight(i,person.position.x,person.position.z);person.rotation.set(0,footHeading,0);mode=ON_FOOT;if(i===volcano)volcState.checkpoint=person.position.z<i.z+VOLC_RIVER.z0?3:0;discover(i);toast("onFoot");
- }else{if(!canBoard()){toast("returnRaft");return}shipCrossRun=false;cancelFishing();closeCraft();clearInput();floating.add(person);person.position.set(.77,.61,.98);person.rotation.set(0,0,0);mode=SAILING;footIsland=null;walkSpeed=0;speed=0;sailVX=sailVZ=footVX=footVZ=0;boardGrace=.20;toast("aboard")}
+ }else{if(!canBoard()){toast("returnRaft");return}shipCrossRun=false;cancelFishing();closeCraft();clearInput();floating.add(person);person.position.set(.77,.61,.98);person.rotation.set(0,0,0);mode=SAILING;footIsland=null;raftReturnHelm();walkSpeed=0;speed=0;sailVX=sailVZ=footVX=footVZ=0;boardGrace=.20;toast("aboard")}
  updateHUD();saveGame();
 }
 
-function nearCampfire(){if(villageCampNear())return true;if(mode===SAILING)return boatDistance(ember)<=ember.r+8;return footIsland===islands[0]&&Math.hypot(person.position.x-(islands[0].x+.8),person.position.z-(islands[0].z+1))<5.5}
+function nearCampfire(){if(villageCampNear())return true;if(mode===SAILING)return boatDistance(ember)<=ember.r+8+raftDockBonus();return footIsland===islands[0]&&Math.hypot(person.position.x-(islands[0].x+.8),person.position.z-(islands[0].z+1))<5.5}
 
 function resetCameraState(){camYaw=camYawGoal=angleWrap(mode===ON_FOOT?footHeading:yaw);camPitch=camPitchGoal=CAM_PITCH_DEFAULT;camZoom=1;inspectUntil=inspectBlend=0;camDistance=mode===ON_FOOT?8.2:13;camSafeDistance=camDistance}
 function resetCameraView(){if(completed)return;releaseOrbit();resetCameraState();updateCamera(1,true);updateHUD();toast("cameraReset");saveGame()}
@@ -519,15 +521,17 @@ function safeOrbitDistance(origin,dir,distance,force=false){
  return cap;
 }
 function updateCamera(dt,snap=false){
+ if(raftBuildOpen){raftBuildCamera();return}
  const portrait=innerWidth/innerHeight<.82,alpha=snap?1:1-Math.exp(-dt*9.5),follow=snap?1:1-Math.exp(-dt*7);
  camYaw=angleWrap(shortestAngleLerp(camYaw,camYawGoal,alpha));camPitch=clamp(camPitch+(camPitchGoal-camPitch)*alpha,CAM_PITCH_MIN,CAM_PITCH_MAX);
  if(shrinePanel==="story"){const a=.27+.08*Math.sin(time*.4)+shrineState.story*.52;cameraAim.set(shrine.x,3.6,shrine.z-38);camera.position.set(shrine.x+Math.sin(a)*15,7+shrineState.story*1.4,shrine.z-38+Math.cos(a)*15);camera.lookAt(cameraAim);camera.updateMatrixWorld(true);sky.position.copy(camera.position);updateClouds(time);return}
  const fast=mode===SAILING?clamp((speed-2.5)/10,0,1):clamp((walkSpeed-4.1)/3.1,0,1);
  const inspect=activeTool===1&&time<inspectUntil&&fast<.25?1:0;inspectBlend+=(inspect-inspectBlend)*(snap?1:1-Math.exp(-dt*5.5));
- const base=mode===ON_FOOT?(portrait?10.8:10.0)+fast*1.6:(portrait?14.0:12.7)+fast*2.4;
+ const base=(mode===ON_FOOT||raftWalking)?(portrait?10.8:10.0)+fast*1.6:(portrait?14.0:12.7)+fast*2.4+raftDockBonus()*.75;
  const wantDistance=clamp(base*camZoom*(1-.32*inspectBlend),mode===ON_FOOT?2.7:4.0,30);
  camDistance+=(wantDistance-camDistance)*(snap?1:1-Math.exp(-dt*5.5));
  if(mode===ON_FOOT){look.copy(person.position);look.y=person.position.y+1.02+.19*inspectBlend}
+ else if(raftWalking){person.getWorldPosition(look);look.y+=1.05}
  else{look.copy(boat.position);look.y=1.65+.35*inspectBlend}
  cameraAim.lerp(look,follow);
  orbitDir.set(Math.sin(camYaw)*Math.cos(camPitch),Math.sin(camPitch),Math.cos(camYaw)*Math.cos(camPitch));

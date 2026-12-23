@@ -1,3 +1,4 @@
+
 "use strict";
 
 // Forgotten Shrine — geometry, puzzles, local state and interactions.
@@ -170,7 +171,7 @@ function renderShrinePanel(){if(!shrinePanel)return;let title="",body="",status=
  $("worldChart").hidden=p!=="map";for(let k=0;k<islands.length;k++){const b=$("worldPin"+k),i=islands[k];b.textContent=islandName(i);b.disabled=!isUnlocked(i);b.classList.toggle("selected",worldSelected===k);b.style.left=(8+(i.x+320)/590*78)+"%";b.style.top=(10+(i.z+560)/590*78)+"%"}
  shrineChoices=choices;for(let j=0;j<10;j++){const b=$("shrineChoice"+j),c=choices[j];b.hidden=!c;b.disabled=!c||c.disabled;b.textContent=c?c.label:"";b.classList.toggle("selected",!!c&&(p==="puzzle"&&shrineSelected===j||p==="statue"&&shrineState.faces[shrineIndex]===j||p==="map"&&worldSelected===j));b.setAttribute("aria-pressed",String(b.classList.contains("selected")))}
 }
-function travelTo(i){if(!adventureDone()||!isUnlocked(i)||!i.playable)return false;shipCrossRun=false;cancelFishing();clearInput();closeCraft();resetFoam();wake.visible=false;floating.add(person);person.position.set(.77,.61,.98);person.rotation.set(0,0,0);mode=SAILING;footIsland=null;boat.position.set(i.x,0,i.z+i.r+4);yaw=0;boat.rotation.y=0;sailVX=sailVZ=footVX=footVZ=0;speed=walkSpeed=0;boardGrace=.2;manualTarget=islands.indexOf(i);discover(i);closeShrinePanel();resetCameraState();updateCamera(1,true);toast("worldTravelled",{island:i.key});updateHUD();saveGame();return true}
+function travelTo(i){if(!adventureDone()||!isUnlocked(i)||!i.playable)return false;shipCrossRun=false;cancelFishing();clearInput();closeCraft();resetFoam();wake.visible=false;floating.add(person);person.position.set(.77,.61,.98);person.rotation.set(0,0,0);mode=SAILING;footIsland=null;raftReturnHelm();boat.position.set(i.x,0,i.z+i.r+4+raftDockBonus());yaw=0;boat.rotation.y=0;sailVX=sailVZ=footVX=footVZ=0;speed=walkSpeed=0;boardGrace=.2;manualTarget=islands.indexOf(i);discover(i);closeShrinePanel();resetCameraState();updateCamera(1,true);toast("worldTravelled",{island:i.key});updateHUD();saveGame();return true}
 function shrinePanelAction(j){const c=shrineChoices[j];if(!c||c.disabled)return;const a=c.act,p=shrinePanel;
  if(p==="lantern"){if(a==="sun"){shrineTrialDone(1);closeShrinePanel()}else{shrineFeedback="shrineWrong";renderShrinePanel();return}}
  else if(p==="statue"){const d=Number(a.slice(-1));if(!shrineState.clues[shrineIndex]){shrineFeedback="shrineReadFirst";renderShrinePanel();return}if(d!==shrineState.faces[shrineIndex]){shrineState.faces[shrineIndex]=d;if(d===SHRINE_ANSWERS[shrineIndex])shrineMark();sound("pickup")}progress.shrine.statues=shrineSolvedCount();if(questComplete(shrine,"statues")){sound("rune");toast("shrineStatuesDone");closeShrinePanel()}else renderShrinePanel()}

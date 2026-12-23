@@ -1,8 +1,46 @@
+
 "use strict";
 const $=id=>document.getElementById(id);
 // All display strings live here; logic always uses language-neutral identifiers.
 const I18N={
  "en": {
+  "raftBuild": "Build raft",
+  "raftWalkMode": "Walk on deck",
+  "raftSailMode": "Resume sailing",
+  "raftWalking": "ON DECK",
+  "raftWalkHint": "Walk on the deck · G to sail again",
+  "raftSailHint": "At the helm · sailing",
+  "raftBuildTitle": "Raft workshop",
+  "raftBuildHelp": "Tap a cell to preview. Choose an item, rotate it, then confirm. B / Esc closes; R rotates, E confirms.",
+  "raftBuildKind": "Building item",
+  "raftBuildClose": "Close",
+  "raftBuildRotate": "Rotate",
+  "raftBuildApply": "Confirm",
+  "raftBuildLegend": "◆ Permanent equipment · Green: valid · Red: blocked",
+  "raftBuildCounts": "Wood {wood} · Stone {stone} · Deck {n}/{total}",
+  "raftItem_tile": "Deck tile",
+  "raftItem_crate": "Crate",
+  "raftItem_bed": "Bed",
+  "raftItem_stove": "Small stove",
+  "raftItem_table": "Crafting table",
+  "raftItem_flag": "Flag",
+  "raftItem_remove": "Remove / refund",
+  "raftItem_rotate": "Rotate placed item",
+  "raftSameRotation": "Choose a different orientation.",
+  "raftInvalid": "Select a valid cell.",
+  "raftDisconnected": "This would split the raft.",
+  "raftProtected": "Original deck / equipment cannot be removed.",
+  "raftAttach": "Attach this tile to an existing deck edge.",
+  "raftShore": "Sail farther from the shore to expand here.",
+  "raftOccupied": "Choose a vacant deck tile.",
+  "raftBlocked": "Keep a walking route from the helm.",
+  "raftStand": "Move away from this cell before building or removing it.",
+  "raftFunds": "Not enough resources.",
+  "raftCost": "Cost: {wood} wood · {stone} stone",
+  "raftRefund": "Refund: {wood} wood · {stone} stone",
+  "raftDone": "Done",
+  "raftEmpty": "Empty water",
+
   "brandTitle": "Driftwood Compass",
   "brandSubtitle": "La Bàn Quên Lãng",
   "compassTitle": "✧ Ancient compass",
@@ -211,6 +249,7 @@ const I18N={
   "shipDone": "Salvage hook + compass shard! Fog Island unlocked.",
   "shipHook": "Salvage hook equipped",
   "shipHookLoot": "Hook recovered {kind} · +2 wood · +1 stone",
+
   "shipBottle": "Read bottle",
   "shipBottleText": "A sailor’s message: ‘Every storm has an end.’ +1 fish",
   "shipChest": "Open chest",
@@ -461,6 +500,7 @@ const I18N={
   "shrineAssemble": "Place all five shards on the altar",
   "shrineEndQuest": "Read the final memory",
   "shrineDone": "The compass is restored · free sailing",
+
   "shrineHook": "Pull the chain",
   "shrineLantern": "Read with lantern",
   "shrineAxe": "Cut ancient roots",
@@ -548,6 +588,43 @@ const I18N={
   "mapControlHint": "M: world map · captain’s map on Shipwreck Island when ready · Shift+M: world map"
  },
  "vi": {
+  "raftBuild": "Xây bè",
+  "raftWalkMode": "Đi trên bè",
+  "raftSailMode": "Lái bè",
+  "raftWalking": "TRÊN BÈ",
+  "raftWalkHint": "Đi trên sàn bè · G để lái lại",
+  "raftSailHint": "Đã về bánh lái",
+  "raftBuildTitle": "Xưởng xây bè",
+  "raftBuildHelp": "Chạm ô để xem trước. Chọn vật phẩm, xoay rồi xác nhận. B / Esc để đóng; R xoay, E xác nhận.",
+  "raftBuildKind": "Vật phẩm xây dựng",
+  "raftBuildClose": "Đóng",
+  "raftBuildRotate": "Xoay",
+  "raftBuildApply": "Xác nhận",
+  "raftBuildLegend": "◆ Thiết bị cố định · Xanh: hợp lệ · Đỏ: không hợp lệ",
+  "raftBuildCounts": "Gỗ {wood} · Đá {stone} · Sàn {n}/{total}",
+  "raftItem_tile": "Ô sàn gỗ",
+  "raftItem_crate": "Thùng gỗ",
+  "raftItem_bed": "Giường",
+  "raftItem_stove": "Bếp nhỏ",
+  "raftItem_table": "Bàn chế tạo",
+  "raftItem_flag": "Cờ",
+  "raftItem_remove": "Tháo dỡ / hoàn trả",
+  "raftItem_rotate": "Xoay đồ đã đặt",
+  "raftSameRotation": "Hãy chọn hướng khác.",
+  "raftInvalid": "Hãy chọn ô hợp lệ.",
+  "raftDisconnected": "Không thể làm bè bị tách rời.",
+  "raftProtected": "Không thể tháo sàn gốc hoặc thiết bị cố định.",
+  "raftAttach": "Gắn ô mới vào cạnh sàn hiện tại.",
+  "raftShore": "Hãy lái ra xa bờ để mở rộng bè.",
+  "raftOccupied": "Hãy chọn ô sàn trống.",
+  "raftBlocked": "Cần giữ lối đi từ bánh lái.",
+  "raftStand": "Di chuyển khỏi ô này trước khi xây hoặc tháo.",
+  "raftFunds": "Không đủ tài nguyên.",
+  "raftCost": "Tốn {wood} gỗ · {stone} đá",
+  "raftRefund": "Hoàn trả {wood} gỗ · {stone} đá",
+  "raftDone": "Hoàn tất",
+  "raftEmpty": "Mặt nước trống",
+
   "brandTitle": "La Bàn Quên Lãng",
   "brandSubtitle": "Driftwood Compass",
   "compassTitle": "✧ La bàn cổ",
@@ -674,6 +751,7 @@ const I18N={
   "sailCay": "Lái bè đến bờ biển phía nam Đảo Gỗ Trôi",
   "chopQuest": "Chặt cây đã đánh dấu · {n}/{total}",
   "bridgeQuest": "Sửa cầu · {n}/{total} đoạn",
+
   "cacheQuest": "Qua cầu và nhận buồm lớn",
   "chop": "Chặt cây",
   "equipAxe": "Trang bị rìu",
@@ -924,6 +1002,7 @@ const I18N={
   "villageCape": "Hải đăng cổ",
   "villageHome": "Nhà dân",
   "villageFire": "Nghỉ & nấu ăn",
+
   "villageMeetDone": "Đã gặp đủ dân làng! Hãy câu bốn loại cá.",
   "villageMeetProgress": "Đã gặp dân làng · {n}/5",
   "villageDockFish": "Cá đối bạc",
@@ -1074,6 +1153,7 @@ const I18N={
   "worldComplete": "Hoàn thành cuộc phiêu lưu!",
   "worldFree": "Mọi đảo đã mở. Tiếp tục khám phá, câu cá và tìm bí mật.",
   "worldTime": "Thời gian chơi",
+
   "worldSecrets": "Bí mật tìm thấy",
   "worldFish": "Cá đã câu",
   "worldLegacy": "Bản lưu cũ chưa thống kê tổng thời gian và cá. Thời gian tính từ phiên bản này; số cá cũ chỉ là ước tính tối thiểu.",
@@ -1171,13 +1251,14 @@ function shardCount(){return islands.filter(i=>i!==ember&&i.key!=="shrine"&&isla
 function timberCount(){return questValue(cay,"trees")*2-questValue(cay,"bridge")*4}
 
 // Save only stable gameplay state; interrupted casts safely return to the idle rod.
-const SAVE_KEY="driftwood.adventure.v11.save",PREV_SAVE_KEY="driftwood.adventure.v10.save",OLD_SAVE_KEY="driftwood.adventure.v9.save",LEGACY_SAVE_KEY="driftwood.adventure.v8.save",LEGACY_SAVE_KEY7="driftwood.adventure.v7.save",LEGACY_SAVE_KEY6="driftwood.adventure.v6.save";
-function saveGame(){const data={v:11,shrineState,playSeconds,totalCaught,legacyStats,progress,cayHits,caySecrets,shipState,fogState,volcState,villageState,unlocked:islands.filter(isUnlocked).map(i=>i.key),boat:[boat.position.x,boat.position.z],yaw,camYaw:camYawGoal,camPitch:camPitchGoal,camZoom,mode,footIsland:footIsland?footIsland.key:null,foot:[person.position.x,person.position.z],footHeading,footViewYaw,wood,stone,fish,stamina,collected,completed,shrineUnlocked,raftUpgrade,lashUpgrade,dayClock,activeTool,manualTarget,discovered:Object.fromEntries(islands.map(i=>[i.key,!!i.discovered])),loot:lootItems.map(l=>!!l.active)};writeStore(SAVE_KEY,JSON.stringify(data))}
-function loadGame(){let d;for(const key of [SAVE_KEY,PREV_SAVE_KEY,OLD_SAVE_KEY,LEGACY_SAVE_KEY,LEGACY_SAVE_KEY7,LEGACY_SAVE_KEY6]){try{const candidate=JSON.parse(readStore(key)||"null");if(candidate&&[6,7,8,9,10,11].includes(candidate.v)&&Array.isArray(candidate.boat)&&candidate.boat.length===2){d=candidate;break}}catch(e){}}if(!d)return false;
+const SAVE_KEY="driftwood.adventure.v12.save",RAFT_PREV_SAVE_KEY="driftwood.adventure.v11.save",PREV_SAVE_KEY="driftwood.adventure.v10.save",OLD_SAVE_KEY="driftwood.adventure.v9.save",LEGACY_SAVE_KEY="driftwood.adventure.v8.save",LEGACY_SAVE_KEY7="driftwood.adventure.v7.save",LEGACY_SAVE_KEY6="driftwood.adventure.v6.save";
+function saveGame(){const data={v:12,raftLayout:raftSerialize(),shrineState,playSeconds,totalCaught,legacyStats,progress,cayHits,caySecrets,shipState,fogState,volcState,villageState,unlocked:islands.filter(isUnlocked).map(i=>i.key),boat:[boat.position.x,boat.position.z],yaw,camYaw:camYawGoal,camPitch:camPitchGoal,camZoom,mode,footIsland:footIsland?footIsland.key:null,foot:[person.position.x,person.position.z],footHeading,footViewYaw,wood,stone,fish,stamina,collected,completed,shrineUnlocked,raftUpgrade,lashUpgrade,dayClock,activeTool,manualTarget,discovered:Object.fromEntries(islands.map(i=>[i.key,!!i.discovered])),loot:lootItems.map(l=>!!l.active)};writeStore(SAVE_KEY,JSON.stringify(data))}
+function loadGame(){let d;for(const key of [SAVE_KEY,RAFT_PREV_SAVE_KEY,PREV_SAVE_KEY,OLD_SAVE_KEY,LEGACY_SAVE_KEY,LEGACY_SAVE_KEY7,LEGACY_SAVE_KEY6]){try{const candidate=JSON.parse(readStore(key)||"null");if(candidate&&[6,7,8,9,10,11,12].includes(candidate.v)&&Array.isArray(candidate.boat)&&candidate.boat.length===2){d=candidate;break}}catch(e){}}if(!d)return false;
  const finite=(x,f=0)=>typeof x==="number"&&Number.isFinite(x)?x:f,n=(x)=>clamp(Math.floor(finite(x)),0,99999);
  if(!Array.isArray(d.boat)||d.boat.length!==2)return false;boat.position.set(clamp(finite(d.boat[0],START_BOAT[0]),WORLD.minX,WORLD.maxX),0,clamp(finite(d.boat[1],START_BOAT[1]),WORLD.minZ,WORLD.maxZ));yaw=finite(d.yaw,-.18);boat.rotation.y=yaw;
+ raftRestore(d.v>=12?d.raftLayout:null);
  // Restore a safe parked hull, projecting malformed saves outside the circular shore.
- for(const i of islands){let dx=boat.position.x-i.x,dz=boat.position.z-i.z,dist=Math.hypot(dx,dz),minimum=i.r+2.95;if(dist<minimum){if(dist<.001){dx=1;dz=0;dist=1}boat.position.x=i.x+dx/dist*minimum;boat.position.z=i.z+dz/dist*minimum}}
+ for(const i of islands){let dx=boat.position.x-i.x,dz=boat.position.z-i.z,dist=Math.hypot(dx,dz),minimum=i.r+raftHullRadius();if(dist<minimum){if(dist<.001){dx=1;dz=0;dist=1}boat.position.x=i.x+dx/dist*minimum;boat.position.z=i.z+dz/dist*minimum}}
  wood=n(d.wood);stone=n(d.stone);fish=safeCatchCount(d.fish);stamina=clamp(finite(d.stamina,100),0,100);collected=false;completed=false;shrineUnlocked=false;
  freshProgress();cayHits=TREE_POS.map((_,k)=>clamp(n(d.cayHits?.[k]),0,TREE_HITS));progress.cay.trees=cayHits.filter(h=>h>=TREE_HITS).length;progress.cay.bridge=clamp(n(d.progress?.cay?.bridge),0,Math.min(4,Math.floor(progress.cay.trees/2)));progress.cay.sail=questComplete(cay,"bridge")&&d.progress?.cay?.sail===1?1:0;caySecrets=secrets.map((_,k)=>d.caySecrets?.[k]===true);
  if(d.v>=7&&isUnlocked(ship)){
@@ -1209,10 +1290,11 @@ function loadGame(){let d;for(const key of [SAVE_KEY,PREV_SAVE_KEY,OLD_SAVE_KEY,
  for(let k=1;k<=3;k++){$("slot"+k).classList.toggle("active",k===activeTool);$("slot"+k).setAttribute("aria-pressed",String(k===activeTool))}
  for(let j=0;j<islands.length;j++)islands[j].discovered=j===0||d.discovered?.[islands[j].key]===true&&islands[j].playable&&isUnlocked(islands[j]);for(let j=0;j<lootItems.length;j++){const l=lootItems[j];l.active=d.loot?.[j]!==false;l.group.visible=l.active}
  const savedIsland=islands.find(i=>i.key===d.footIsland&&i.playable&&isUnlocked(i));
- if(d.mode===ON_FOOT&&savedIsland&&Array.isArray(d.foot)&&boatDistance(savedIsland)<=savedIsland.r+8){
+ if(d.mode===ON_FOOT&&savedIsland&&Array.isArray(d.foot)&&boatDistance(savedIsland)<=savedIsland.r+8+raftDockBonus()){
  const i=savedIsland;footIsland=i;mode=ON_FOOT;footHeading=finite(d.footHeading);footViewYaw=finite(d.footViewYaw,yaw);scene.add(person);
  let dx=finite(d.foot[0],i.x)-i.x,dz=finite(d.foot[1],i.z)-i.z,dist=Math.hypot(dx,dz),f=dist>i.r*.91?i.r*.91/dist:1;person.position.set(i.x+dx*f,0,i.z+dz*f);if(i===cay&&!questComplete(cay,"bridge")&&person.position.z<i.z+3.45)person.position.z=i.z+3.45;if(i===ship){const lx=person.position.x-i.x,lz=person.position.z-i.z;if(lx>SHIP_CROSS.x0&&lx<SHIP_CROSS.x1&&lz>SHIP_CROSS.z0&&lz<SHIP_CROSS.z1){person.position.x=i.x-25;person.position.z=i.z-5.1}}if(i===fogIsland){const lx=person.position.x-i.x,lz=person.position.z-i.z;if(fogInSwamp(lx,lz)&&!fogOnWalkway(lx,lz)){person.position.x=i.x+17;person.position.z=i.z-2.3}}if(i===volcano){const lx=person.position.x-i.x,lz=person.position.z-i.z;if(volcUnsafe(lx,lz)||lz>VOLC_RIVER.z0&&lz<VOLC_RIVER.z1&&!volcMid(lx,lz)){const [x,z]=VOLC_CP[volcState.checkpoint];person.position.x=i.x+x;person.position.z=i.z+z}}if(i===village){const lx=person.position.x-i.x,lz=person.position.z-i.z;if(Math.abs(lx-VILLAGE_RIVER.x)<VILLAGE_RIVER.w/2-.1&&lz>VILLAGE_RIVER.z0&&lz<VILLAGE_RIVER.z1&&!VILLAGE_BRIDGES.some(z=>Math.abs(lz-z)<1.48)||Math.hypot(lx-VILLAGE_POND.x,lz-VILLAGE_POND.z)<VILLAGE_POND.r-.15){person.position.x=i.x;person.position.z=i.z+39}}if(i===shrine){if(!questComplete(shrine,"gate")&&person.position.z<i.z+24.5)person.position.z=i.z+24.5;if(earlierSecrets()<10&&person.position.x>i.x+28&&person.position.x<i.x+40&&person.position.z<i.z-18&&person.position.z>i.z-32){person.position.x=i.x+34;person.position.z=i.z-16}}person.position.y=groundHeight(i,person.position.x,person.position.z);person.rotation.set(0,footHeading,0);i.discovered=true;
  }
+ if(d.v>=12)raftRestoreWalking(d.raftLayout);
  camYaw=camYawGoal=angleWrap(finite(d.camYaw,mode===ON_FOOT?footViewYaw:yaw));camPitch=camPitchGoal=clamp(finite(d.camPitch,CAM_PITCH_DEFAULT),CAM_PITCH_MIN,CAM_PITCH_MAX);camZoom=clamp(finite(d.camZoom,1),CAM_ZOOM_MIN,CAM_ZOOM_MAX);sailVX=sailVZ=footVX=footVZ=0;
  if(completed){$("finalWood").textContent=wood;$("finalStone").textContent=stone;$("modal").classList.add("open")}
  $("discoveryToast").classList.remove("show");toast("resumed");updateDay(0);updateCamera(1,true);updateHUD();if(villageState.pending)openVillagePanel("catch");else if(shrineOnFoot()&&shrineStage()==="ending")openShrinePanel("story");saveGame();return true;
