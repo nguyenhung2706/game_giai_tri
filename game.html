@@ -335,10 +335,62 @@
         <div id="raftBuildGrid" role="group" aria-label="Raft grid"></div>
         <div id="raftBuildControls">
           <p id="raftBuildCounts" aria-live="polite"></p>
-          <select id="raftBuildKind" aria-label="Building item">
-            <option value="tile">Deck tile</option><option value="crate">Crate</option><option value="bed">Bed</option>
-            <option value="stove">Small stove</option><option value="table">Crafting table</option><option value="flag">Flag</option><option value="rotate">Rotate placed item</option><option value="remove">Remove</option>
-          </select>
+			
+<div id="raftBuildKind"
+     role="group"
+     aria-label="Building item"
+     tabindex="-1">
+
+    <button type="button"
+            data-kind="tile"
+            aria-pressed="true">
+        Deck tile
+    </button>
+
+    <button type="button"
+            data-kind="crate"
+            aria-pressed="false">
+        Crate
+    </button>
+
+    <button type="button"
+            data-kind="bed"
+            aria-pressed="false">
+        Bed
+    </button>
+
+    <button type="button"
+            data-kind="stove"
+            aria-pressed="false">
+        Small stove
+    </button>
+
+    <button type="button"
+            data-kind="table"
+            aria-pressed="false">
+        Crafting table
+    </button>
+
+    <button type="button"
+            data-kind="flag"
+            aria-pressed="false">
+        Flag
+    </button>
+
+    <button type="button"
+            data-kind="rotate"
+            aria-pressed="false">
+        Rotate placed item
+    </button>
+
+    <button type="button"
+            data-kind="remove"
+            aria-pressed="false">
+        Remove
+    </button>
+
+</div>
+
           <div class="raft-build-buttons"><button id="raftBuildRotate" type="button">Rotate</button><button id="raftBuildApply" type="button">Confirm</button></div>
           <p id="raftBuildStatus" role="status"></p><p id="raftBuildLegend"></p><p id="raftBuildHelp"></p>
         </div>

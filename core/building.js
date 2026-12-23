@@ -17,7 +17,8 @@ function raftOpenBuild(){
  if(!raftCanBuild()||raftBuildOpen)return;
  clearInput();cancelFishing();closeCraft();raftCloseMenu();speed=sailVX=sailVZ=0;resetFoam();wake.visible=false;
  raftBuildOpen=true;raftBuildKind="tile";raftBuildRot=0;raftBuildX=0;raftBuildZ=2;
- $("raftBuildDialog").hidden=false;$("hud").inert=true;$("raftBuildKind").value=raftBuildKind;
+ $("raftBuildDialog").hidden=false;
+$("hud").inert=true;
  raftRenderBuild();$("raftBuildKind").focus();updateHUD()
 }
 function raftCloseBuild(){
@@ -43,7 +44,9 @@ function raftRenderLabels(){
  $("raftBuildButton").textContent=t("raftBuild");$("raftWalkButton").textContent=t(raftWalking?"raftSailMode":"raftWalkMode");
  $("raftBuildButton").title=t("raftBuild")+" (B)";$("raftWalkButton").title=$("raftWalkButton").textContent+" (G)";
  for(const id of ["raftBuildTitle","raftBuildHelp","raftBuildClose","raftBuildRotate","raftBuildApply","raftBuildLegend"])$(id).textContent=t(id);
- for(const option of $("raftBuildKind").options)option.textContent=t("raftItem_"+option.value);
+ for (const button of $("raftBuildKind").querySelectorAll("[data-kind]")) {
+    button.textContent = t("raftItem_" + button.dataset.kind);
+}
  $("raftBuildKind").setAttribute("aria-label",t("raftBuildKind"));
 }
 function raftUpdateHUD(){
@@ -52,7 +55,14 @@ function raftUpdateHUD(){
  if(mode===SAILING&&raftWalking){$("modeTag").textContent=t("raftWalking");$("boostLabel").textContent=t("sprint")}
 }
 function raftRenderBuild(){
- if(!raftBuildOpen)return;
+    if(!raftBuildOpen)return;
+
+    for (const button of $("raftBuildKind").querySelectorAll("[data-kind]")) {
+        button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.kind === raftBuildKind)
+        );
+    }
  const result=raftValidateEdit(raftBuildKind,raftBuildX,raftBuildZ,raftBuildRot),key=raftKey(raftBuildX,raftBuildZ);
  const existing=raftItems.get(key);
  for(const c of raftBuildCells){
@@ -91,6 +101,22 @@ function initRaftBuildEvents(){
  }
  $("raftBuildButton").addEventListener("click",raftOpenBuild);$("raftWalkButton").addEventListener("click",raftSetWalk);
  $("raftBuildClose").addEventListener("click",raftCloseBuild);$("raftBuildRotate").addEventListener("click",raftChangeRot);$("raftBuildApply").addEventListener("click",raftApplyBuild);
- $("raftBuildKind").addEventListener("change",e=>{raftBuildKind=e.target.value;if(raftBuildKind==="rotate")raftBuildRot=raftItems.get(raftKey(raftBuildX,raftBuildZ))?.rot||0;raftRenderBuild()});
+ $("raftBuildKind").addEventListener("click", e => {
+
+    const button = e.target.closest("button[data-kind]");
+
+    if (!button || !raftBuildOpen) return;
+
+    raftBuildKind = button.dataset.kind;
+
+    if (raftBuildKind === "rotate") {
+        raftBuildRot =
+            raftItems.get(
+                raftKey(raftBuildX, raftBuildZ)
+            )?.rot || 0;
+    }
+
+    raftRenderBuild();
+});
  raftRenderLabels();raftUpdateHUD()
 }

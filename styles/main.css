@@ -784,3 +784,251 @@ button:focus-visible,.hud-toggle:focus-visible+.hud-toggle-label{outline:2px sol
         overflow-y: auto;
     }
 }
+
+/* =========================================
+   V1.2a - CUSTOM RAFT BUILD ITEM PICKER
+   ========================================= */
+
+#raftBuildKind {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    touch-action: manipulation;
+}
+
+#raftBuildKind button {
+    width: 100%;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 5px 4px;
+
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.2;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#raftBuildKind button[aria-pressed="true"] {
+    background: #ffcf74;
+    color: #183f43;
+
+    border-color: #ffebbd;
+
+    font-weight: 800;
+
+    box-shadow:
+        inset 0 0 0 1px #fff2bf;
+}
+
+#raftBuildKind button:active {
+    filter: brightness(1.15);
+}
+
+
+/* =========================================
+   COMPACT RAFT WORKSHOP
+   ========================================= */
+
+#raftBuildDialog {
+    padding: 6px;
+
+    background: rgba(8, 29, 34, .24);
+}
+
+#raftBuildCard {
+
+    box-sizing: border-box;
+
+    max-width: 100%;
+
+    gap: 6px;
+
+    padding: 8px;
+
+    border-radius: 12px;
+
+    background: rgba(14, 49, 56, .96);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+.raft-build-head h2 {
+    font-size: 16px;
+}
+
+#raftBuildGrid {
+    width: min(100%, 260px);
+
+    gap: 3px;
+}
+
+#raftBuildControls {
+    gap: 5px;
+}
+
+#raftBuildControls p {
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+#raftBuildClose,
+#raftBuildRotate,
+#raftBuildApply {
+
+    min-height: 38px;
+
+    font-size: 11px;
+
+    padding: 5px 7px;
+}
+
+
+/* LANDSCAPE - MAN HINH NGANG */
+
+@media (orientation: landscape)
+       and (max-height: 600px) {
+
+    #raftBuildDialog {
+        justify-content: flex-start;
+        align-items: center;
+        padding: 5px;
+    }
+
+    #raftBuildCard {
+
+        width: min(460px, 76vw);
+
+        max-height: calc(100vh - 10px);
+        max-height: calc(100dvh - 10px);
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(155px, .9fr);
+
+        gap: 6px;
+
+        padding: 7px;
+    }
+
+    .raft-build-head {
+        grid-column: 1 / -1;
+    }
+
+    .raft-build-head h2 {
+        font-size: 14px;
+    }
+
+    #raftBuildGrid {
+
+        width: min(
+            100%,
+            240px,
+            calc(100dvh - 60px)
+        );
+
+        gap: 2px;
+    }
+
+    #raftBuildGrid .raft-cell {
+        font-size: 12px;
+    }
+
+    #raftBuildKind {
+        gap: 4px;
+    }
+
+    #raftBuildKind button {
+
+        min-height: 36px;
+
+        font-size: 10px;
+
+        padding: 4px 3px;
+    }
+
+    #raftBuildControls {
+        gap: 4px;
+    }
+
+    #raftBuildControls p {
+        font-size: 10px;
+    }
+
+    #raftBuildClose,
+    #raftBuildRotate,
+    #raftBuildApply {
+        min-height: 36px;
+    }
+}
+
+
+/* MAN HINH NGANG RAT THAP */
+
+@media (orientation: landscape)
+       and (max-height: 360px) {
+
+    #raftBuildHelp {
+        display: none;
+    }
+
+    #raftBuildCard {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    #raftBuildKind button {
+        min-height: 34px;
+    }
+}
+
+
+/* PORTRAIT - MAN HINH DOC */
+
+@media (orientation: portrait) {
+
+    #raftBuildDialog {
+        align-items: center;
+        justify-content: center;
+    }
+
+    #raftBuildCard {
+
+        width: min(330px, 96vw);
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+
+        margin: auto;
+        padding: 8px;
+    }
+
+    #raftBuildGrid {
+        width: min(100%, 225px);
+        margin: 0 auto;
+    }
+
+    #raftBuildKind button {
+        min-height: 40px;
+    }
+}
